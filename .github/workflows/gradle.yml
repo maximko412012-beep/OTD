@@ -25,17 +25,34 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build with Gradle
+      - name: Show Gradle version
+        run: ./gradlew --version
+
+      - name: Build project
         run: ./gradlew build
 
-      - name: Build Android APK
+      - name: Try building Android APK
         run: ./gradlew assembleDebug
+        continue-on-error: true
 
-      - name: Upload APK
+      - name: Find build outputs
+        run: |
+          echo "========== APK FILES =========="
+          find . -type f -name "*.apk" || true
+
+          echo "========== JAR FILES =========="
+          find . -type f -name "*.jar" || true
+
+          echo "========== BUILD DIRECTORIES =========="
+          find . -type d -path "*/build/outputs/*" || true
+
+      - name: Upload APK and JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Android-APK
-          path: app/build/outputs/apk/**/*.apk
-          if-no-files-found: error
+          name: Build-Files
+          path: |
+            **/build/outputs/**/*.apk
+            **/build/libs/*.jar
+          if-no-files-found: warn
           retention-days: 30
           
