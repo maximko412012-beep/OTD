@@ -209,7 +209,7 @@ public class Level {
     public void increaseAttackClickled() {
         BaseTower t = towerController.getSelectedTower();
         int cost = t.getAttackPrice();
-        if (cost <= money) {
+        
             towerController.increaseAttack();
             decreaseMoney(cost);
             informationMenu.updateTowerInformation(t);
@@ -220,7 +220,7 @@ public class Level {
     public void increaseRangeClicked() {
         BaseTower t = towerController.getSelectedTower();
         int cost = t.getRangePrice();
-        if (cost <= money) {
+        
             towerController.increaseRange();
             decreaseMoney(cost);
             informationMenu.updateTowerInformation(t);
@@ -231,7 +231,7 @@ public class Level {
     public void increaseSpeedClicked() {
         BaseTower t = towerController.getSelectedTower();
         int cost = t.getSpeedPrice();
-        if (cost <= money) {
+        
             towerController.increaseSpeed();
             decreaseMoney(cost);
             informationMenu.updateTowerInformation(t);
