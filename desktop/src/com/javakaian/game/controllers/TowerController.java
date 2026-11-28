@@ -51,30 +51,19 @@ public class TowerController {
      * type. if building tower is not possible then it returns zero as a cost value.
      **/
     public int buildTower(float x, float y, List<Enemy> enemyList, TowerType type, int money) {
-        int cost;
-        switch (type) {
-            case FIRE:
-                cost = GameConstants.TOWER_PRICE;
-                if (money >= cost) {
-                    return buildFireTower(x, y, enemyList);
-                }
-                break;
-            case ICE:
-                cost = GameConstants.TOWER_PRICE;
-                if (money >= cost) {
-                    return buildIceTower(x, y, enemyList);
-                }
-                break;
-            case ELECTRIC:
-                cost = GameConstants.ELECTRIC_TOWER_PRICE;
-                if (money >= cost) {
-                    return buildElectricTower(x, y, enemyList);
-                }
-                break;
-        }
-        return 0;
+    switch (type) {
+        case FIRE:
+            return buildFireTower(x, y, enemyList);
 
+        case ICE:
+            return buildIceTower(x, y, enemyList);
+
+        case ELECTRIC:
+            return buildElectricTower(x, y, enemyList);
     }
+
+    return 0;
+}
 
     private int buildFireTower(float x, float y, List<Enemy> enemyList) {
 
