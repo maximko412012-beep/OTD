@@ -215,8 +215,6 @@ public class Level {
             informationMenu.updateTowerInformation(t);
         }
 
-    }
-
     public void increaseRangeClicked() {
         BaseTower t = towerController.getSelectedTower();
         int cost = t.getRangePrice();
@@ -226,8 +224,6 @@ public class Level {
             informationMenu.updateTowerInformation(t);
         }
 
-    }
-
     public void increaseSpeedClicked() {
         BaseTower t = towerController.getSelectedTower();
         int cost = t.getSpeedPrice();
@@ -235,7 +231,6 @@ public class Level {
             towerController.increaseSpeed();
             decreaseMoney(cost);
             informationMenu.updateTowerInformation(t);
-        }
     }
 
     public void restart() {
